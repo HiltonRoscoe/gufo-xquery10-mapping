@@ -1,0 +1,199 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#clauses> a owl:Ontology ;
+    dc:title "gUFO XQuery 1.0 mapping clause manifest"@en ;
+    rdfs:comment "Decision leaves for the mapping. Numbers and headings only. Not part of the reasoned ontology. Clause 3.12.7 is the XQuery 3.1 group-by clause, which has no 1.0 counterpart. Clauses 2.5.4, 5.2.3, and 5.2.4 are stopped in the clause map and are not leaves."@en .
+
+xquery10:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xquery10:Clause-2_1_1 a cov:Clause ;
+    cov:clauseNumber "2.1.1" ; cov:clauseTitle "Static Context"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "2.1.1 Static Context"@en .
+
+xquery10:Clause-2_1_2 a cov:Clause ;
+    cov:clauseNumber "2.1.2" ; cov:clauseTitle "Dynamic Context"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "2.1.2 Dynamic Context"@en .
+
+xquery10:Clause-2_2_3_1 a cov:Clause ;
+    cov:clauseNumber "2.2.3.1" ; cov:clauseTitle "Static Analysis Phase"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "2.2.3.1 Static Analysis Phase"@en .
+
+xquery10:Clause-2_2_3_2 a cov:Clause ;
+    cov:clauseNumber "2.2.3.2" ; cov:clauseTitle "Dynamic Evaluation Phase"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "2.2.3.2 Dynamic Evaluation Phase"@en .
+
+xquery10:Clause-3_7 a cov:Clause ;
+    cov:clauseNumber "3.7" ; cov:clauseTitle "Constructors"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.7 Constructors"@en .
+
+xquery10:Clause-3_8 a cov:Clause ;
+    cov:clauseNumber "3.8" ; cov:clauseTitle "FLWOR Expressions"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.8 FLWOR Expressions"@en .
+
+xquery10:Clause-3_8_1 a cov:Clause ;
+    cov:clauseNumber "3.8.1" ; cov:clauseTitle "For and Let Clauses"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.8.1 For and Let Clauses"@en .
+
+xquery10:Clause-3_8_2 a cov:Clause ;
+    cov:clauseNumber "3.8.2" ; cov:clauseTitle "Where Clause"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.8.2 Where Clause"@en .
+
+xquery10:Clause-3_8_3 a cov:Clause ;
+    cov:clauseNumber "3.8.3" ; cov:clauseTitle "Order By and Return Clauses"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.8.3 Order By and Return Clauses"@en .
+
+xquery10:Clause-3_9 a cov:Clause ;
+    cov:clauseNumber "3.9" ; cov:clauseTitle "Ordered and Unordered Expressions"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.9 Ordered and Unordered Expressions"@en .
+
+xquery10:Clause-3_12_2 a cov:Clause ;
+    cov:clauseNumber "3.12.2" ; cov:clauseTitle "Typeswitch"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.12.2 Typeswitch"@en .
+
+xquery10:Clause-3_12_7 a cov:Clause ;
+    cov:clauseNumber "3.12.7" ; cov:clauseTitle "Group By Clause"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.12.7 Group By Clause"@en .
+
+xquery10:Clause-3_13 a cov:Clause ;
+    cov:clauseNumber "3.13" ; cov:clauseTitle "Validate Expressions"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.13 Validate Expressions"@en .
+
+xquery10:Clause-3_14 a cov:Clause ;
+    cov:clauseNumber "3.14" ; cov:clauseTitle "Extension Expressions"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "3.14 Extension Expressions"@en .
+
+xquery10:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Modules and Prologs"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4 Modules and Prologs"@en .
+
+xquery10:Clause-4_1 a cov:Clause ;
+    cov:clauseNumber "4.1" ; cov:clauseTitle "Version Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.1 Version Declaration"@en .
+
+xquery10:Clause-4_2 a cov:Clause ;
+    cov:clauseNumber "4.2" ; cov:clauseTitle "Module Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.2 Module Declaration"@en .
+
+xquery10:Clause-4_3 a cov:Clause ;
+    cov:clauseNumber "4.3" ; cov:clauseTitle "Boundary-space Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.3 Boundary-space Declaration"@en .
+
+xquery10:Clause-4_4 a cov:Clause ;
+    cov:clauseNumber "4.4" ; cov:clauseTitle "Default Collation Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.4 Default Collation Declaration"@en .
+
+xquery10:Clause-4_5 a cov:Clause ;
+    cov:clauseNumber "4.5" ; cov:clauseTitle "Base URI Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.5 Base URI Declaration"@en .
+
+xquery10:Clause-4_6 a cov:Clause ;
+    cov:clauseNumber "4.6" ; cov:clauseTitle "Construction Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.6 Construction Declaration"@en .
+
+xquery10:Clause-4_7 a cov:Clause ;
+    cov:clauseNumber "4.7" ; cov:clauseTitle "Ordering Mode Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.7 Ordering Mode Declaration"@en .
+
+xquery10:Clause-4_8 a cov:Clause ;
+    cov:clauseNumber "4.8" ; cov:clauseTitle "Empty Order Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.8 Empty Order Declaration"@en .
+
+xquery10:Clause-4_9 a cov:Clause ;
+    cov:clauseNumber "4.9" ; cov:clauseTitle "Copy-Namespaces Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.9 Copy-Namespaces Declaration"@en .
+
+xquery10:Clause-4_10 a cov:Clause ;
+    cov:clauseNumber "4.10" ; cov:clauseTitle "Schema Import"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.10 Schema Import"@en .
+
+xquery10:Clause-4_11 a cov:Clause ;
+    cov:clauseNumber "4.11" ; cov:clauseTitle "Module Import"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.11 Module Import"@en .
+
+xquery10:Clause-4_12 a cov:Clause ;
+    cov:clauseNumber "4.12" ; cov:clauseTitle "Namespace Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.12 Namespace Declaration"@en .
+
+xquery10:Clause-4_13 a cov:Clause ;
+    cov:clauseNumber "4.13" ; cov:clauseTitle "Default Namespace Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.13 Default Namespace Declaration"@en .
+
+xquery10:Clause-4_14 a cov:Clause ;
+    cov:clauseNumber "4.14" ; cov:clauseTitle "Variable Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.14 Variable Declaration"@en .
+
+xquery10:Clause-4_15 a cov:Clause ;
+    cov:clauseNumber "4.15" ; cov:clauseTitle "Function Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.15 Function Declaration"@en .
+
+xquery10:Clause-4_16 a cov:Clause ;
+    cov:clauseNumber "4.16" ; cov:clauseTitle "Option Declaration"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "4.16 Option Declaration"@en .
+
+xquery10:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5 Conformance"@en .
+
+xquery10:Clause-5_1 a cov:Clause ;
+    cov:clauseNumber "5.1" ; cov:clauseTitle "Minimal Conformance"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.1 Minimal Conformance"@en .
+
+xquery10:Clause-5_2_1 a cov:Clause ;
+    cov:clauseNumber "5.2.1" ; cov:clauseTitle "Schema Import Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.1 Schema Import Feature"@en .
+
+xquery10:Clause-5_2_2 a cov:Clause ;
+    cov:clauseNumber "5.2.2" ; cov:clauseTitle "Schema Validation Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.2 Schema Validation Feature"@en .
+
+xquery10:Clause-5_2_5 a cov:Clause ;
+    cov:clauseNumber "5.2.5" ; cov:clauseTitle "Module Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.5 Module Feature"@en .
+
+xquery10:Clause-5_2_6 a cov:Clause ;
+    cov:clauseNumber "5.2.6" ; cov:clauseTitle "Serialization Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.6 Serialization Feature"@en .

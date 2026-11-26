@@ -1,0 +1,212 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#coverage> a owl:Ontology ;
+    dc:title "gUFO XQuery 1.0 mapping clause coverage"@en ;
+    rdfs:comment "One registry entry per decision leaf. A 3.1 IRI is the class when no owner axiom is false. Not part of the reasoned ontology."@en .
+
+xquery10:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:XQuery10Language ;
+    cov:addressedBy xquery10:XQuery10Recommendation ;
+    rdfs:label "1 coverage"@en .
+
+xquery10:Coverage-2_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:XQuery10StaticContext ;
+    rdfs:label "2.1.1 coverage"@en .
+
+xquery10:Coverage-2_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryDynamicContext ;
+    rdfs:label "2.1.2 coverage"@en .
+
+xquery10:Coverage-2_2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:QueryAnalysis ;
+    rdfs:label "2.2.3.1 coverage"@en .
+
+xquery10:Coverage-2_2_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:QueryRun ;
+    rdfs:label "2.2.3.2 coverage"@en .
+
+xquery10:Coverage-3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:NodeConstructor ;
+    rdfs:label "3.7 coverage"@en .
+
+xquery10:Coverage-3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:FlworExpression ;
+    rdfs:label "3.8 coverage"@en .
+
+xquery10:Coverage-3_8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ForClause ;
+    cov:addressedBy xquery31:LetClause ;
+    rdfs:label "3.8.1 coverage"@en .
+
+xquery10:Coverage-3_8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:WhereClause ;
+    rdfs:label "3.8.2 coverage"@en .
+
+xquery10:Coverage-3_8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8.3" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderByClause ;
+    cov:addressedBy xquery31:ReturnClause ;
+    rdfs:label "3.8.3 coverage"@en .
+
+xquery10:Coverage-3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderedExpression ;
+    cov:addressedBy xquery31:UnorderedExpression ;
+    rdfs:label "3.9 coverage"@en .
+
+xquery10:Coverage-3_12_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:TypeswitchExpression ;
+    rdfs:label "3.12.2 coverage"@en .
+
+xquery10:Coverage-3_12_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.7" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Group by is only an XQuery 3.1 construct, clause 3.12.7 of the recommendation of 21 March 2017. XQuery 1.0 Second Edition section 3.8 has for, let, where, order by, and return, and it has no group by clause. There is no 1.0 delta." ;
+    rdfs:label "3.12.7 coverage"@en .
+
+xquery10:Coverage-3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.13" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ValidateExpression ;
+    rdfs:label "3.13 coverage"@en .
+
+xquery10:Coverage-3_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.14" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ExtensionExpression ;
+    rdfs:label "3.14 coverage"@en .
+
+xquery10:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:Query ;
+    cov:addressedBy xquery31:LibraryModule ;
+    cov:addressedBy xquery31:Prolog ;
+    cov:addressedBy xquery31:QueryBody ;
+    rdfs:label "4 coverage"@en .
+
+xquery10:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:VersionDeclaration ;
+    rdfs:label "4.1 coverage"@en .
+
+xquery10:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleDeclaration ;
+    rdfs:label "4.2 coverage"@en .
+
+xquery10:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:BoundarySpaceDeclaration ;
+    cov:addressedBy xquery31:BoundarySpacePolicy ;
+    rdfs:label "4.3 coverage"@en .
+
+xquery10:Coverage-4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:DefaultCollationDeclaration ;
+    rdfs:label "4.4 coverage"@en .
+
+xquery10:Coverage-4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:BaseUriDeclaration ;
+    rdfs:label "4.5 coverage"@en .
+
+xquery10:Coverage-4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ConstructionDeclaration ;
+    cov:addressedBy xquery31:ConstructionMode ;
+    rdfs:label "4.6 coverage"@en .
+
+xquery10:Coverage-4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderingModeDeclaration ;
+    cov:addressedBy xquery31:OrderingMode ;
+    rdfs:label "4.7 coverage"@en .
+
+xquery10:Coverage-4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:EmptyOrderDeclaration ;
+    cov:addressedBy xquery31:EmptyOrderMode ;
+    rdfs:label "4.8 coverage"@en .
+
+xquery10:Coverage-4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:CopyNamespacesDeclaration ;
+    cov:addressedBy xquery31:CopyNamespacesMode ;
+    rdfs:label "4.9 coverage"@en .
+
+xquery10:Coverage-4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:SchemaImport ;
+    rdfs:label "4.10 coverage"@en .
+
+xquery10:Coverage-4_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleImport ;
+    rdfs:label "4.11 coverage"@en .
+
+xquery10:Coverage-4_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.12" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:NamespaceDeclaration ;
+    rdfs:label "4.12 coverage"@en .
+
+xquery10:Coverage-4_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.13" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:DefaultNamespaceDeclaration ;
+    rdfs:label "4.13 coverage"@en .
+
+xquery10:Coverage-4_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.14" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:VariableDeclaration ;
+    rdfs:label "4.14 coverage"@en .
+
+xquery10:Coverage-4_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.15" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:FunctionDeclaration ;
+    rdfs:label "4.15 coverage"@en .
+
+xquery10:Coverage-4_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.16" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:OptionDeclaration ;
+    rdfs:label "4.16 coverage"@en .
+
+xquery10:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:XQuery10Processor ;
+    rdfs:label "5 coverage"@en .
+
+xquery10:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:MinimalConformance ;
+    rdfs:label "5.1 coverage"@en .
+
+xquery10:Coverage-5_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.1" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:SchemaImportFeature ;
+    rdfs:label "5.2.1 coverage"@en .
+
+xquery10:Coverage-5_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.2" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:SchemaValidationFeature ;
+    rdfs:label "5.2.2 coverage"@en .
+
+xquery10:Coverage-5_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.5" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleFeature ;
+    rdfs:label "5.2.5 coverage"@en .
+
+xquery10:Coverage-5_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.6" ; cov:status "encoded" ;
+    cov:addressedBy xquery31:SerializationFeature ;
+    rdfs:label "5.2.6 coverage"@en .

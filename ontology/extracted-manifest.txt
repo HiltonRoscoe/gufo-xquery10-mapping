@@ -1,0 +1,219 @@
+FILE references/REC-xquery-20101214.html
+SECTIONS
+xquery-1-0-an-xml-query-language-second-edition		  XQuery 1.0: An XML Query Language (Second Edition)
+w3c-recommendation-14-december-2010-link-errors-corrected-3-january-2011-revised-7-september-2015	xquery-1-0-an-xml-query-language-second-edition	  W3C Recommendation 14 December 2010  (Link errors corrected 3 January 2011; revised 7 September 2015) 
+abstract	xquery-1-0-an-xml-query-language-second-edition	  Abstract
+status-of-this-document	xquery-1-0-an-xml-query-language-second-edition	  Status of this Document
+table-of-contents	xquery-1-0-an-xml-query-language-second-edition	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xquery-1-0-an-xml-query-language-second-edition	  1 Introduction
+dt-implementation-dependent	xquery-1-0-an-xml-query-language-second-edition	  2 Basics
+dt-URI	dt-implementation-dependent	  2.1 Expression Context
+dt-expression-context	dt-URI	  2.1.1 Static Context
+dt-known-default-collection	dt-URI	  2.1.2 Dynamic Context
+dt-default-collection	dt-implementation-dependent	  2.2 Processing Model
+2-2-1-data-model-generation	dt-default-collection	  2.2.1 Data Model Generation
+dt-type-annotation	dt-default-collection	  2.2.2 Schema Import Processing
+2-2-3-expression-processing	dt-default-collection	  2.2.3 Expression Processing
+2-2-3-1-static-analysis-phase	2-2-3-expression-processing	  2.2.3.1 Static Analysis Phase
+dt-static-type	2-2-3-expression-processing	  2.2.3.2 Dynamic Evaluation Phase
+dt-dynamic-type	dt-default-collection	  2.2.4 Serialization
+dt-serialization	dt-default-collection	  2.2.5 Consistency Constraints
+dt-data-model-schema	dt-implementation-dependent	  2.3 Error Handling
+2-3-1-kinds-of-errors	dt-data-model-schema	  2.3.1 Kinds of Errors
+dt-warning	dt-data-model-schema	  2.3.2 Identifying and Reporting Errors
+2-3-3-handling-dynamic-errors	dt-data-model-schema	  2.3.3 Handling Dynamic Errors
+dt-error-value	dt-data-model-schema	  2.3.4 Errors and Optimization
+2-4-concepts	dt-implementation-dependent	  2.4 Concepts
+2-4-1-document-order	2-4-concepts	  2.4.1 Document Order
+stable	2-4-concepts	  2.4.2 Atomization
+dt-atomization	2-4-concepts	  2.4.3 Effective Boolean Value
+dt-ebv	2-4-concepts	  2.4.4 Input Sources
+2-4-5-uri-literals	2-4-concepts	  2.4.5 URI Literals
+doc-xquery-URILiteral	dt-implementation-dependent	  2.5 Types
+dt-schema-type	doc-xquery-URILiteral	  2.5.1 Predefined Schema Types
+dt-anyAtomicType	doc-xquery-URILiteral	  2.5.2 Typed Value and String Value
+dt-string-value	doc-xquery-URILiteral	  2.5.3 SequenceType Syntax
+doc-xquery-AnyKindTest	doc-xquery-URILiteral	  2.5.4 SequenceType Matching
+dt-subtype-substitution	doc-xquery-AnyKindTest	  2.5.4.1 Matching a SequenceType and a Value
+2-5-4-2-matching-an-itemtype-and-an-item	doc-xquery-AnyKindTest	  2.5.4.2 Matching an ItemType and an Item
+2-5-4-3-element-test	doc-xquery-AnyKindTest	  2.5.4.3 Element Test
+2-5-4-4-schema-element-test	doc-xquery-AnyKindTest	  2.5.4.4 Schema Element Test
+2-5-4-5-attribute-test	doc-xquery-AnyKindTest	  2.5.4.5 Attribute Test
+2-5-4-6-schema-attribute-test	doc-xquery-AnyKindTest	  2.5.4.6 Schema Attribute Test
+2-6-comments	dt-implementation-dependent	  2.6 Comments
+doc-xquery-CommentContents	xquery-1-0-an-xml-query-language-second-edition	  3 Expressions
+doc-xquery-ExprSingle	doc-xquery-CommentContents	  3.1 Primary Expressions
+doc-xquery-PrimaryExpr	doc-xquery-ExprSingle	  3.1.1 Literals
+dt-character-reference	doc-xquery-ExprSingle	  3.1.2 Variable References
+dt-variable-reference	doc-xquery-ExprSingle	  3.1.3 Parenthesized Expressions
+doc-xquery-ParenthesizedExpr	doc-xquery-ExprSingle	  3.1.4 Context Item Expression
+doc-xquery-ContextItemExpr	doc-xquery-ExprSingle	  3.1.5 Function Calls
+doc-xquery-FunctionCall	doc-xquery-CommentContents	  3.2 Path Expressions
+Chg-slash-note	doc-xquery-FunctionCall	  3.2.1 Steps
+dt-axis-step	Chg-slash-note	  3.2.1.1 Axes
+dt-principal-node-kind	Chg-slash-note	  3.2.1.2 Node Tests
+dt-kind-test	doc-xquery-FunctionCall	  3.2.2 Predicates
+dt-numeric-predicate	doc-xquery-FunctionCall	  3.2.3 Unabbreviated Syntax
+3-2-4-abbreviated-syntax	doc-xquery-FunctionCall	  3.2.4 Abbreviated Syntax
+doc-xquery-AbbrevReverseStep	doc-xquery-CommentContents	  3.3 Sequence Expressions
+3-3-1-constructing-sequences	doc-xquery-AbbrevReverseStep	  3.3.1 Constructing Sequences
+dt-comma-operator	doc-xquery-AbbrevReverseStep	  3.3.2 Filter Expressions
+dt-filter-expression	doc-xquery-AbbrevReverseStep	  3.3.3 Combining Node Sequences
+doc-xquery-IntersectExceptExpr	doc-xquery-CommentContents	  3.4 Arithmetic Expressions
+note-consecutive-unary-ops	doc-xquery-CommentContents	  3.5 Comparison Expressions
+doc-xquery-NodeComp	note-consecutive-unary-ops	  3.5.1 Value Comparisons
+3-5-2-general-comparisons	note-consecutive-unary-ops	  3.5.2 General Comparisons
+3-5-3-node-comparisons	note-consecutive-unary-ops	  3.5.3 Node Comparisons
+3-6-logical-expressions	doc-xquery-CommentContents	  3.6 Logical Expressions
+doc-xquery-AndExpr	doc-xquery-CommentContents	  3.7 Constructors
+doc-xquery-EnclosedExpr	doc-xquery-AndExpr	  3.7.1 Direct Element Constructors
+dt-direct-elem-const	doc-xquery-EnclosedExpr	  3.7.1.1 Attributes
+3-7-1-2-namespace-declaration-attributes	doc-xquery-EnclosedExpr	  3.7.1.2 Namespace Declaration Attributes
+dt-namespace-decl-attr	doc-xquery-EnclosedExpr	  3.7.1.3 Content
+dt-namespace-sensitive	doc-xquery-EnclosedExpr	  3.7.1.4 Boundary Whitespace
+dt-boundary-whitespace	doc-xquery-AndExpr	  3.7.2 Other Direct Constructors
+doc-xquery-DirCommentContents	doc-xquery-AndExpr	  3.7.3 Computed Constructors
+dt-content-expression	doc-xquery-DirCommentContents	  3.7.3.1 Computed Element Constructors
+dt-computed-elem-const	doc-xquery-DirCommentContents	  3.7.3.2 Computed Attribute Constructors
+doc-xquery-CompAttrConstructor	doc-xquery-DirCommentContents	  3.7.3.3 Document Node Constructors
+doc-xquery-CompDocConstructor	doc-xquery-DirCommentContents	  3.7.3.4 Text Node Constructors
+doc-xquery-CompTextConstructor	doc-xquery-DirCommentContents	  3.7.3.5 Computed Processing Instruction Constructors
+doc-xquery-CompPIConstructor	doc-xquery-DirCommentContents	  3.7.3.6 Computed Comment Constructors
+doc-xquery-CompCommentConstructor	doc-xquery-AndExpr	  3.7.4 In-scope Namespaces of a Constructed Element
+3-8-flwor-expressions	doc-xquery-CommentContents	  3.8 FLWOR Expressions
+doc-xquery-OrderModifier	3-8-flwor-expressions	  3.8.1 For and Let Clauses
+dt-binding-sequence	3-8-flwor-expressions	  3.8.2 Where Clause
+3-8-3-order-by-and-return-clauses	3-8-flwor-expressions	  3.8.3 Order By and Return Clauses
+3-8-4-example	3-8-flwor-expressions	  3.8.4 Example
+3-9-ordered-and-unordered-expressions	doc-xquery-CommentContents	  3.9 Ordered and Unordered Expressions
+doc-xquery-UnorderedExpr	doc-xquery-CommentContents	  3.10 Conditional Expressions
+doc-xquery-IfExpr	doc-xquery-CommentContents	  3.11 Quantified Expressions
+noid_d2e14410.doc-xquery-TypeDeclaration	doc-xquery-CommentContents	  3.12 Expressions on SequenceTypes
+3-12-1-instance-of	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.1 Instance Of
+doc-xquery-InstanceofExpr	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.2 Typeswitch
+dt-effective-case	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.3 Cast
+doc-xquery-SingleType	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.4 Castable
+noid_d2e15164.doc-xquery-SingleType	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.5 Constructor Functions
+dt-constructor-function	noid_d2e14410.doc-xquery-TypeDeclaration	  3.12.6 Treat
+doc-xquery-TreatExpr	doc-xquery-CommentContents	  3.13 Validate Expressions
+doc-xquery-ValidationMode	doc-xquery-CommentContents	  3.14 Extension Expressions
+dt-pragma	xquery-1-0-an-xml-query-language-second-edition	  4 Modules and Prologs
+dt-queryBody	dt-pragma	  4.1 Version Declaration
+dt-encoding-declaration	dt-pragma	  4.2 Module Declaration
+dt-module-declaration	dt-pragma	  4.3 Boundary-space Declaration
+dt-boundary-space-decl	dt-pragma	  4.4 Default Collation Declaration
+dt-default-collation-decl	dt-pragma	  4.5 Base URI Declaration
+dt-base-uri-decl	dt-pragma	  4.6 Construction Declaration
+dt-construction-decl	dt-pragma	  4.7 Ordering Mode Declaration
+dt-ordering-mode-decl	dt-pragma	  4.8 Empty Order Declaration
+dt-empty-order-decl	dt-pragma	  4.9 Copy-Namespaces Declaration
+dt-copy-namespaces-decl	dt-pragma	  4.10 Schema Import
+dt-schema-import	dt-pragma	  4.11 Module Import
+dt-module-directly-depends	dt-pragma	  4.12 Namespace Declaration
+dt-namespace-declaration	dt-pragma	  4.13 Default Namespace Declaration
+doc-xquery-DefaultNamespaceDecl	dt-pragma	  4.14 Variable Declaration
+dt-function-depends	dt-pragma	  4.15 Function Declaration
+dt-external-function	dt-pragma	  4.16 Option Declaration
+doc-xquery-OptionDecl	xquery-1-0-an-xml-query-language-second-edition	  5 Conformance
+should	doc-xquery-OptionDecl	  5.1 Minimal Conformance
+5-2-optional-features	doc-xquery-OptionDecl	  5.2 Optional Features
+5-2-1-schema-import-feature	5-2-optional-features	  5.2.1 Schema Import Feature
+dt-schema-import-feature	5-2-optional-features	  5.2.2 Schema Validation Feature
+dt-schema-validation-feature	5-2-optional-features	  5.2.3 Static Typing Feature
+dt-static-typing-feature	dt-schema-validation-feature	  5.2.3.1 Static Typing Extensions
+dt-static-typing-extension	5-2-optional-features	  5.2.4 Full Axis Feature
+dt-full-axis-feature	5-2-optional-features	  5.2.5 Module Feature
+dt-module-feature	5-2-optional-features	  5.2.6 Serialization Feature
+dt-serialization-feature	doc-xquery-OptionDecl	  5.3 Data Model Conformance
+5-4-syntax-extensions	doc-xquery-OptionDecl	  5.4 Syntax Extensions
+a-xquery-grammar	xquery-1-0-an-xml-query-language-second-edition	  A XQuery Grammar
+a-1-ebnf	a-xquery-grammar	  A.1 EBNF
+prod-xquery-URILiteral	a-1-ebnf	  A.1.1 Notation
+terminal	a-1-ebnf	  A.1.2 Extra-grammatical Constraints
+parse-note-occurrence-indicators	a-1-ebnf	  A.1.3 Grammar Notes
+parse-note-comments	a-xquery-grammar	  A.2 Lexical structure
+a-2-1-terminal-symbols	parse-note-comments	  A.2.1 Terminal Symbols
+prod-xquery-CommentContents	parse-note-comments	  A.2.2 Terminal Delimitation
+symbolseparators	parse-note-comments	  A.2.3 End-of-Line Handling
+a-2-3-1-xml-1-0-end-of-line-handling	symbolseparators	  A.2.3.1 XML 1.0 End-of-Line Handling
+a-2-3-2-xml-1-1-end-of-line-handling	symbolseparators	  A.2.3.2 XML 1.1 End-of-Line Handling
+a-2-4-whitespace-rules	parse-note-comments	  A.2.4 Whitespace Rules
+a-2-4-1-default-whitespace-handling	a-2-4-whitespace-rules	  A.2.4.1 Default Whitespace Handling
+IgnorableWhitespace	a-2-4-whitespace-rules	  A.2.4.2 Explicit Whitespace Handling
+ws-explicit-lex-states	a-xquery-grammar	  A.3 Reserved Function Names
+a-4-precedence-order	a-xquery-grammar	  A.4 Precedence Order
+b-type-promotion-and-operator-mapping	xquery-1-0-an-xml-query-language-second-edition	  B Type Promotion and Operator Mapping
+b-1-type-promotion	b-type-promotion-and-operator-mapping	  B.1 Type Promotion
+dt-type-promotion	b-type-promotion-and-operator-mapping	  B.2 Operator Mapping
+dt-gregorian	xquery-1-0-an-xml-query-language-second-edition	  C Context Components
+c-1-static-context-components	dt-gregorian	  C.1 Static Context Components
+c-2-dynamic-context-components	dt-gregorian	  C.2 Dynamic Context Components
+c-3-serialization-parameters	dt-gregorian	  C.3 Serialization Parameters
+d-implementation-defined-items	xquery-1-0-an-xml-query-language-second-edition	  D Implementation-Defined Items
+e-references	xquery-1-0-an-xml-query-language-second-edition	  E References
+e-1-normative-references	e-references	  E.1 Normative References
+serialization	e-references	  E.2 Non-normative References
+XQL	e-references	  E.3 Background Material
+XQueryQueries	xquery-1-0-an-xml-query-language-second-edition	  F Error Conditions
+ERRXQDY0096	xquery-1-0-an-xml-query-language-second-edition	  G The  application/xquery  Media Type
+g-1-introduction	ERRXQDY0096	  G.1 Introduction
+g-2-registration-of-mime-media-type-application-xquery	ERRXQDY0096	  G.2 Registration of MIME Media Type  application/xquery 
+g-2-1-interoperability-considerations	g-2-registration-of-mime-media-type-application-xquery	  G.2.1 Interoperability Considerations
+g-2-2-published-specification	g-2-registration-of-mime-media-type-application-xquery	  G.2.2 Published specification
+g-2-3-applications-using-this-media-type	g-2-registration-of-mime-media-type-application-xquery	  G.2.3 Applications Using this Media Type
+g-2-4-file-extensions	g-2-registration-of-mime-media-type-application-xquery	  G.2.4 File Extensions
+g-2-5-intended-usage	g-2-registration-of-mime-media-type-application-xquery	  G.2.5 Intended Usage
+g-2-6-author-change-controller	g-2-registration-of-mime-media-type-application-xquery	  G.2.6 Author/Change Controller
+g-3-encoding-considerations	ERRXQDY0096	  G.3 Encoding Considerations
+g-4-recognizing-xquery-files	ERRXQDY0096	  G.4 Recognizing XQuery Files
+g-5-charset-default-rules	ERRXQDY0096	  G.5 Charset Default Rules
+g-6-security-considerations	ERRXQDY0096	  G.6 Security Considerations
+h-glossary-non-normative	xquery-1-0-an-xml-query-language-second-edition	  H Glossary (Non-Normative)
+GLdt-yearMonthDuration	xquery-1-0-an-xml-query-language-second-edition	  I Example Applications (Non-Normative)
+i-1-joins	GLdt-yearMonthDuration	  I.1 Joins
+i-2-grouping	GLdt-yearMonthDuration	  I.2 Grouping
+i-3-queries-on-sequence	GLdt-yearMonthDuration	  I.3 Queries on Sequence
+i-4-recursive-transformations	GLdt-yearMonthDuration	  I.4 Recursive Transformations
+i-5-selecting-distinct-combinations	GLdt-yearMonthDuration	  I.5 Selecting Distinct Combinations
+j-guidance-for-handling-of-modules-non-normative	xquery-1-0-an-xml-query-language-second-edition	  J Guidance for Handling of Modules (Non-Normative)
+j-1-module-uris	j-guidance-for-handling-of-modules-non-normative	  J.1 Module URIs
+j-2-multiple-modules-with-the-same-module-uri	j-guidance-for-handling-of-modules-non-normative	  J.2 Multiple Modules with the same Module URI
+j-3-location-uris	j-guidance-for-handling-of-modules-non-normative	  J.3 Location URIs
+j-4-cycles	j-guidance-for-handling-of-modules-non-normative	  J.4 Cycles
+k-changes-since-the-first-edition-non-normative	xquery-1-0-an-xml-query-language-second-edition	  K Changes since the First Edition (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+2-4-5-uri-literals	MAY	However, an implementation MAY raise a static error [ err:XQST0046 ] if the value of a URILiteral is of nonzero length and is not in the lexical space of xs:anyURI .
+dt-direct-elem-const	MAY	If an error is encountered during xml:id processing, an implementation MAY raise a dynamic error [ err:XQDY0091 ].
+3-7-1-2-namespace-declaration-attributes	MAY	An implementation MAY raise a static error [ err:XQST0046 ] if the resulting value is of nonzero length and is not in the lexical space of xs:anyURI .
+dt-namespace-decl-attr	MAY	If an attribute named xml:space has a value other than preserve or default , a dynamic error MAY be raised [ err:XQDY0092 ].
+dt-content-expression	MAY	If an attribute named xml:space has a value other than preserve or default , a dynamic error MAY be raised [ err:XQDY0092 ].
+dt-computed-elem-const	MAY	If an error is encountered during xml:id processing, an implementation MAY raise a dynamic error [ err:XQDY0091 ].
+dt-computed-elem-const	MAY	If the attribute name is xml:space and the attribute value is other than preserve or default , a dynamic error MAY be raised [ err:XQDY0092 ].
+doc-xquery-OptionDecl	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MAY means that an item is truly optional.] [ Definition : SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.] An XQuery processor that claims to conform to this specification MUST include a claim of Minimal Conformance as defined in 5.1 Minimal Conformance .
+doc-xquery-OptionDecl	MAY	In addition to a claim of Minimal Conformance, it MAY claim conformance to one or more optional features defined in 5.2 Optional Features .
+should	MUST	Minimal Conformance to this specification MUST include all of the following items: Support for everything specified in this document except those features specified in 5.2 Optional Features to be optional.
+should	MUST	If an implementation does not provide a given optional feature, it MUST implement any requirements specified in 5.2 Optional Features for implementations that do not provide that feature.
+5-2-1-schema-import-feature	MUST	[ Definition : The Schema Import Feature permits the query Prolog to contain a schema import .] If an XQuery implementation does not support the Schema Import Feature, it MUST raise a static error [ err:XQST0009 ] if it encounters a schema import.
+dt-schema-import-feature	MUST	[ Definition : The Schema Validation Feature permits a query to contain a validate expression (see 3.13 Validate Expressions .)] If an XQuery implementation does not support the Schema Validation Feature, it MUST raise a static error [ err:XQST0075 ] if it encounters a validate expression.
+dt-schema-validation-feature	MAY	[ Definition : The Static Typing Feature provides support for the static semantics defined in [XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition)] , and requires implementations to detect and report type errors during the static analysis phase .] If an implementation does not support the Static Typing Feature , but can nevertheless determine during the static analysis phase that an expression, if evaluated, will necessarily raise a type error at run time, the implementation MAY raise that error during the static analysis phase.
+dt-schema-validation-feature	MUST	Note: An implementation that does not support the Static Typing Feature is not required to raise type errors during the static analysis phase; however, it MUST detect and raise non-type-related static errors during the static analysis phase.
+dt-static-typing-feature	MAY	A conforming implementation that implements the Static Typing Feature MAY also provide one or more static typing extensions .
+dt-static-typing-extension	MUST	[ Definition : The following axes are designated as optional axes : ancestor , ancestor-or-self , following , following-sibling , preceding , and preceding-sibling .] [ Definition : A conforming XQuery implementation that supports the Full Axis Feature MUST support all the optional axes .] Conforming XQuery implementations that do not support the Full Axis Feature MAY support one or more optional axes; it is implementation-defined which optional axes are supported by such implementations.
+dt-static-typing-extension	MUST	A conforming implementation that encounters a reference to an optional axis that it does not support MUST raise a static error [ err:XPST0010 ].
+dt-full-axis-feature	MUST	[ Definition : A conforming XQuery implementation that supports the Module Feature allows a query Prolog to contain a Module Import and allows library modules to be created.] A conforming implementation that does not support the Module Feature MUST raise a static error [ err:XQST0016 ] if it encounters a module declaration or a module import .
+dt-module-feature	MUST	[ Definition : A conforming XQuery implementation that supports the Serialization Feature MUST provide means for serializing the result of a query, as specified in 2.2.4 Serialization .] A conforming XQuery implementation that supports the Serialization Feature MUST conform to C.3 Serialization Parameters .
+dt-module-feature	MUST	If an error is raised during the serialization process as specified in [XSLT 2.0 and XQuery 1.0 Serialization (Second Edition)] , an conforming XQuery implementation MUST report the error to the calling environment.
+dt-serialization-feature	MAY	A conforming implementation MAY choose to claim conformance to Section 3.2 Construction from an Infoset DM , which defines a normative way to construct an XDM instance from an XML document that is merely well-formed or is governed by a DTD.
+dt-serialization-feature	MAY	A conforming implementation MAY choose to claim conformance to Section 3.3 Construction from a PSVI DM , which defines a normative way to construct an XDM instance from an XML document that is governed by a W3C XML Schema.
+parse-note-comments	SHOULD	Implementations that support the full [XML 1.1] character set SHOULD , for purposes of interoperability, provide a mode that follows only the [XML 1.0] and [XML Names] lexical rules.
+XQueryQueries	MAY	err:XQST0046 An implementation MAY raise a static error if the value of a URILiteral is of nonzero length and is not in the lexical space of xs:anyURI .
+XQueryQueries	MAY	err:XQDY0091 An implementation MAY raise a dynamic error if an xml:id error, as defined in [XML ID] , is encountered during construction of an attribute named xml:id .
+XQueryQueries	MAY	err:XQDY0092 An implementation MAY raise a dynamic error if a constructed attribute named xml:space has a value other than preserve or default .
+h-glossary-non-normative	MUST	Full Axis Feature A conforming XQuery implementation that supports the Full Axis Feature MUST support all the optional axes .
+h-glossary-non-normative	MAY	may MAY means that an item is truly optional.
+h-glossary-non-normative	MUST	must MUST means that the item is an absolute requirement of the specification.
+h-glossary-non-normative	MUST	serialization Serialization is the process of converting an XDM instance into a sequence of octets (step DM4 in Figure 1.) serialization feature A conforming XQuery implementation that supports the Serialization Feature MUST provide means for serializing the result of a query, as specified in 2.2.4 Serialization .
+h-glossary-non-normative	SHOULD	should SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+j-3-location-uris	MAY	The mapping from location URIs to module source code or compiled code MAY be done in any way convenient to the implementation.

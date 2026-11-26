@@ -1,0 +1,39 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#alignment-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery 1.0 mapping examples"@en ;
+    rdfs:comment "Examples of the delta classes. The Second Edition defines the 1.0 language. A schema-import feature and a schema-validation feature are separate modes of one processor."@en .
+
+xquery10:secondEdition a xquery10:XQuery10Recommendation ;
+    rdfs:label "XQuery 1.0 Second Edition"@en ;
+    markup:defines xquery10:xquery10Language .
+
+xquery10:xquery10Language a xquery10:XQuery10Language ;
+    rdfs:label "the XQuery 1.0 language"@en .
+
+xquery10:sampleContext a xquery10:XQuery10StaticContext ;
+    rdfs:label "a 1.0 static context"@en .
+
+xquery10:sampleFlwor a xquery10:FlworExpression ;
+    rdfs:label "a 1.0 FLWOR"@en .
+
+xquery10:sampleFunction a xquery10:FunctionDeclaration ;
+    rdfs:label "a 1.0 function declaration"@en .
+
+xquery10:sampleProcessor a xquery10:XQuery10Processor ;
+    rdfs:label "a 1.0 processor"@en .
+
+xquery10:sampleSchemaImport a xquery10:SchemaImportFeature ;
+    rdfs:label "schema import on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor .
+
+xquery10:sampleSchemaValidation a xquery10:SchemaValidationFeature ;
+    rdfs:label "schema validation on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor .

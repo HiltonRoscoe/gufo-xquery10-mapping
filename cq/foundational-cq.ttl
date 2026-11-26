@@ -1,0 +1,173 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xquery10#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XQuery 1.0 mapping competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. The Second Edition language aligns with the XQuery 3.1 language and is not a subclass of it. The named false axioms are the disjoint pairs."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery10#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery10#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-language> a cq:Question ;
+    cq:id "language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:xquery10Language a markup:FormalLanguage .
+              xquery10:secondEdition markup:defines xquery10:xquery10Language }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-language-align> a cq:Question ;
+    cq:id "language-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:XQuery10Language markup:alignsWith xquery31:XQuery31Language }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-flwor-align> a cq:Question ;
+    cq:id "flwor-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:FlworExpression markup:alignsWith xquery31:FlworExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-fn-align> a cq:Question ;
+    cq:id "function-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:FunctionDeclaration markup:alignsWith xquery31:FunctionDeclaration }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-context-align> a cq:Question ;
+    cq:id "static-context-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:XQuery10StaticContext markup:alignsWith xquery31:XQueryStaticContext }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-features> a cq:Question ;
+    cq:id "schema-features-are-separate" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xquery10:SchemaImportFeature markup:alignsWith xquery31:SchemaAwareFeature .
+              xquery10:SchemaValidationFeature markup:alignsWith xquery31:SchemaAwareFeature .
+              xquery10:sampleSchemaImport gufo:inheresIn xquery10:sampleProcessor .
+              xquery10:sampleSchemaValidation gufo:inheresIn xquery10:sampleProcessor }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-language-not> a cq:Question ;
+    cq:id "language-not-xquery31-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:XQuery10Language ;
+    cq:right xquery31:XQuery31Language .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-flwor-not> a cq:Question ;
+    cq:id "flwor-not-xquery31-flwor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:FlworExpression ;
+    cq:right xquery31:FlworExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-fn-not> a cq:Question ;
+    cq:id "function-not-xquery31-function" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:FunctionDeclaration ;
+    cq:right xquery31:FunctionDeclaration .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-context-not> a cq:Question ;
+    cq:id "static-context-not-xquery31-context" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:XQuery10StaticContext ;
+    cq:right xquery31:XQueryStaticContext .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-processor-not> a cq:Question ;
+    cq:id "processor-not-xquery31-processor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:XQuery10Processor ;
+    cq:right xquery31:XQueryProcessor .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-import-not> a cq:Question ;
+    cq:id "schema-import-not-schema-aware" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:SchemaImportFeature ;
+    cq:right xquery31:SchemaAwareFeature .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-validate-not> a cq:Question ;
+    cq:id "schema-validation-not-schema-aware" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:SchemaValidationFeature ;
+    cq:right xquery31:SchemaAwareFeature .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-language-subclass> a cq:Question ;
+    cq:id "language-not-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+        @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xquery10#probe-language> a owl:Ontology .
+        xquery10:XQuery10Language rdfs:subClassOf xquery31:XQuery31Language .
+        xquery10:probeLanguage a xquery10:XQuery10Language .
+        """ .
