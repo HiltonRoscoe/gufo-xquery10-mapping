@@ -1,0 +1,520 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom.
+# Cited edition: XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010.
+# Modeled edition: XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+# The strings do not match. This module does not owl:imports
+# https://hiltonroscoe.com/ns/gufo/xquery# . It does not subclass an XQuery 3.1 class.
+# markup:alignsWith is the markup property. It is not redeclared.
+#
+# No owner axiom is false, so the 3.1 IRI is used and no class is declared here:
+# xquery31:Query, xquery31:LibraryModule, xquery31:Prolog,
+# xquery31:VersionDeclaration, xquery31:ModuleDeclaration,
+# xquery31:BoundarySpaceDeclaration, xquery31:DefaultCollationDeclaration,
+# xquery31:BaseUriDeclaration, xquery31:ConstructionDeclaration,
+# xquery31:OrderingModeDeclaration, xquery31:EmptyOrderDeclaration,
+# xquery31:CopyNamespacesDeclaration, xquery31:DefaultNamespaceDeclaration,
+# xquery31:SchemaImport, xquery31:ModuleImport, xquery31:NamespaceDeclaration,
+# xquery31:VariableDeclaration, xquery31:OptionDeclaration,
+# xquery31:ForClause, xquery31:LetClause, xquery31:WhereClause,
+# xquery31:OrderByClause, xquery31:ReturnClause,
+# xquery31:QueryAnalysis, xquery31:QueryRun, xquery31:MinimalConformance,
+# xquery31:BoundarySpacePolicy, xquery31:ConstructionMode,
+# xquery31:OrderingMode, xquery31:EmptyOrderMode, xquery31:CopyNamespacesMode.
+#
+# A named axiom is false. New class, markup:alignsWith, not a subclass.
+# The false axiom is an rdfs:comment on the alignment triple.
+# xquery31:XQuery31Language embeds XPath 3.1. Section 1 extends XPath 2.0.
+# xquery31:XQuery31Recommendation is dated 21 March 2017. This edition is 14 December 2010.
+# xquery31:XQueryStaticContext has every XPath 3.1 static-context component. Section 2.1.1 does not.
+# xquery31:XQueryDynamicContext refers to that static context and subclasses
+# xpath31:DynamicContext, which includes every static-context component. A 1.0 dynamic context does not.
+# xquery31:FlworExpression counts and groups, and it takes a window clause. Section 3.8 does not.
+# xquery31:declaresFunction ranges over a function item. Section 4.15 does not define one.
+# Expression classes subclass xpath31:Expression. That expression's value may contain
+# a function item, a map, or an array. A 2010 value does not.
+# The classes are NodeConstructor, DirectElementConstructor, OrderedExpression,
+# UnorderedExpression, TypeswitchExpression, ValidateExpression, ExtensionExpression, and QueryBody.
+# The typeswitch class does not state the 2.5.4 derives-from judgment.
+# xquery31:XQueryProcessor evaluates XPath 3.1. Section 1 embeds XPath 2.0.
+# xquery31:SchemaAwareFeature accepts schema imports and validate expressions as one mode.
+# Sections 5.2.1 and 5.2.2 are separate features.
+# xquery31:ModuleFeature and xquery31:SerializationFeature inhere in that 3.1 processor.
+# xpath31:StaticTypingFeature inheres in an XPath 3.1 processor. Section 5.2.3 does not.
+#
+# 2.5.4 is a local judgment. OWL 2 DL cannot state the inductive derives-from
+# judgment, so the leaf is recorded. No 3.1 class is that judgment.
+# 5.2.4 names six optional axes. xquery31:MinimalConformance does not name them.
+# No 3.1 class is that feature, so there is no alignsWith triple and no subclass.
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#alignment> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery 1.0 mapping alignment"@en ;
+    rdfs:comment "Deltas of the Second Edition against the XQuery 3.1 classes. The 3.1 IRIs in rdfs:seeAlso are the same class. Each false owner axiom is an rdfs:comment on the markup:alignsWith triple. This module does not import https://hiltonroscoe.com/ns/gufo/xquery# or https://hiltonroscoe.com/ns/gufo/xpath31#."@en ;
+    rdfs:seeAlso xquery31:Query ,
+        xquery31:LibraryModule ,
+        xquery31:Prolog ,
+        xquery31:VersionDeclaration ,
+        xquery31:ModuleDeclaration ,
+        xquery31:BoundarySpaceDeclaration ,
+        xquery31:DefaultCollationDeclaration ,
+        xquery31:BaseUriDeclaration ,
+        xquery31:ConstructionDeclaration ,
+        xquery31:OrderingModeDeclaration ,
+        xquery31:EmptyOrderDeclaration ,
+        xquery31:CopyNamespacesDeclaration ,
+        xquery31:DefaultNamespaceDeclaration ,
+        xquery31:SchemaImport ,
+        xquery31:ModuleImport ,
+        xquery31:NamespaceDeclaration ,
+        xquery31:VariableDeclaration ,
+        xquery31:OptionDeclaration ,
+        xquery31:ForClause ,
+        xquery31:LetClause ,
+        xquery31:WhereClause ,
+        xquery31:OrderByClause ,
+        xquery31:ReturnClause ,
+        xquery31:QueryAnalysis ,
+        xquery31:QueryRun ,
+        xquery31:MinimalConformance ,
+        xquery31:BoundarySpacePolicy ,
+        xquery31:ConstructionMode ,
+        xquery31:OrderingMode ,
+        xquery31:EmptyOrderMode ,
+        xquery31:CopyNamespacesMode .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xquery10:XQuery10Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XQuery 1.0 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XQuery 1.0, Second Edition, dated 14 December 2010."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A recommendation is a normative publication. It is not a query and not a run. This owner axiom is false of xquery31:XQuery31Recommendation: skos:definition dates that recommendation 21 March 2017."@en .
+
+
+xquery10:XQuery10Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XQuery 1.0"@en ;
+    skos:definition "The formal language defined by the XQuery 1.0 recommendation of 14 December 2010. It is an extension of XPath 2.0."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xquery31:XQuery31Language: skos:definition says that language is defined by the XQuery 3.1 recommendation and embeds XPath 3.1. Section 1 of the Second Edition extends XPath 2.0. Alignment, not a subclass."@en .
+
+
+xquery10:XQuery10StaticContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XQuery 1.0 static context"@en ;
+    skos:definition "The static context of an XQuery 1.0 module. It has the components of an XPath 2.0 static context, with XPath 1.0 compatibility mode set to false, and it carries boundary space, construction, ordering, empty order, and copy-namespaces."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xquery31:XQueryStaticContext: skos:definition says that context has every component of an XPath 3.1 static context. Section 2.1.1 does not. Alignment, not a subclass."@en .
+
+
+xquery10:FlworExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XQuery 1.0 FLWOR expression"@en ;
+    skos:definition "An expression that binds variables with for clauses and let clauses, keeps tuples with an optional where clause, orders them with an optional order by clause, and returns one sequence."@en ;
+    cov:clauseNumber "3.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xquery31:FlworExpression: skos:definition builds the tuple stream from for, let, and window clauses, then filters, counts, groups, and orders it. Section 3.8 has no window clause, no count clause, and no group by clause. Alignment, not a subclass."@en .
+
+
+xquery10:FunctionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XQuery 1.0 function declaration"@en ;
+    skos:definition "A prolog declaration that names a function, its parameters, and a body or an external implementation, and adds that function to the signatures of the module."@en ;
+    cov:clauseNumber "4.15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of xquery31:FunctionDeclaration: xquery31:declaresFunction has range xdm:FunctionItem, and the definition says the function item is the XDM class. Section 4.15 does not define a function item. Alignment, not a subclass."@en .
+
+
+xquery10:XQuery10Processor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "XQuery 1.0 processor"@en ;
+    skos:definition "A processor that analyzes an XQuery 1.0 query and runs it, including the XPath 2.0 expressions the query embeds."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The processor is not the query text and not the run. No finer gUFO class: a processor is not a functional complex, a collection, or a quantity. This owner axiom is false of xquery31:XQueryProcessor: skos:definition says it evaluates the XPath 3.1 expressions the query embeds. Section 1 embeds XPath 2.0. Alignment, not a subclass."@en .
+
+
+xquery10:SchemaImportFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:label "schema import feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that permits a prolog to contain a schema import."@en ;
+    cov:clauseNumber "5.2.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor. This owner axiom is false of xquery31:SchemaAwareFeature: skos:definition accepts schema imports and validate expressions as one mode. Section 5.2.1 permits a schema import and does not permit a validate expression. Alignment, not a subclass."@en .
+
+
+xquery10:SchemaValidationFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:label "schema validation feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that permits a query to contain a validate expression."@en ;
+    cov:clauseNumber "5.2.2" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor. This owner axiom is false of xquery31:SchemaAwareFeature: skos:definition accepts schema imports and validate expressions as one mode. Section 5.2.2 permits a validate expression and does not permit a schema import. Alignment, not a subclass."@en .
+
+
+xquery10:XQuery10DynamicContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XQuery 1.0 dynamic context"@en ;
+    skos:definition "The dynamic context available while an XQuery 1.0 query runs. It refers to one XQuery 1.0 static context and carries the documents, collections, current date, and timezone of that run."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The static context it refers to is the 1.0 static context. Alignment, not a subclass."@en .
+
+
+xquery10:refersToStaticContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery10:XQuery10DynamicContext ;
+    rdfs:range xquery10:XQuery10StaticContext ;
+    rdfs:label "refers to static context"@en ;
+    skos:definition "Relates an XQuery 1.0 dynamic context to the one XQuery 1.0 static context it refers to."@en ;
+    cov:clauseNumber "2.1.2" .
+
+
+xquery10:NodeConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "node constructor"@en ;
+    skos:definition "An expression that builds one node. The expression is not the node."@en ;
+    cov:clauseNumber "3.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Alignment, not a subclass."@en .
+
+
+xquery10:DirectElementConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery10:NodeConstructor ;
+    rdfs:label "direct element constructor"@en ;
+    skos:definition "A node constructor whose query text uses element syntax. It builds one element node."@en ;
+    cov:clauseNumber "3.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every direct element constructor is a node constructor. Alignment, not a subclass."@en .
+
+
+xquery10:OrderedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "ordered expression"@en ;
+    skos:definition "An expression that evaluates its content with ordered mode in effect."@en ;
+    cov:clauseNumber "3.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expression is not the ordering mode. Alignment, not a subclass."@en .
+
+
+xquery10:UnorderedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "unordered expression"@en ;
+    skos:definition "An expression that evaluates its content with unordered mode in effect."@en ;
+    cov:clauseNumber "3.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expression is not the ordering mode. Alignment, not a subclass."@en .
+
+
+xquery10:TypeswitchExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "typeswitch expression"@en ;
+    skos:definition "An expression that selects one branch by testing an operand against a series of sequence types."@en ;
+    cov:clauseNumber "3.12.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expression does not state the derives-from judgment of section 2.5.4. Alignment, not a subclass."@en .
+
+
+xquery10:ValidateExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "validate expression"@en ;
+    skos:definition "An expression that validates one element node or one document node and yields a node."@en ;
+    cov:clauseNumber "3.13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The yielded node is not this expression. Alignment, not a subclass."@en .
+
+
+xquery10:ExtensionExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "extension expression"@en ;
+    skos:definition "An expression that supplies a pragma to the processor and a fallback expression."@en ;
+    cov:clauseNumber "3.14" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The pragma is not a second language. Alignment, not a subclass."@en .
+
+
+xquery10:QueryBody a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "query body"@en ;
+    skos:definition "The expression that follows the prolog of a main module. Its value is one sequence."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The query body is the expression, not the main module. Alignment, not a subclass."@en .
+
+
+xquery10:SequenceTypeMatching a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "sequence type matching"@en ;
+    skos:definition "The judgment that compares the dynamic type of a value with an expected sequence type. For two schema types, the actual type derives from the expected type when the actual type is the expected type or is derived from it by restriction or extension. Membership of the actual type in a union expected type does not by itself make that judgment true."@en ;
+    cov:clauseNumber "2.5.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The judgment is inductive through an intermediate type. OWL 2 DL cannot state that induction. XQuery 3.1 Appendix J.2 says an element annotated with a member of union U matches element(*, U). This judgment does not. This class is not a typeswitch expression. No 3.1 class is this judgment, so there is no alignsWith triple."@en .
+
+
+xquery10:StaticTypingFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:allValuesFrom xquery10:XQuery10Processor ] ;
+    rdfs:label "static typing feature"@en ;
+    skos:definition "An optional intrinsic mode of one XQuery 1.0 processor. While it is in effect, that processor applies the static semantics of the XQuery 1.0 and XPath 2.0 Formal Semantics and reports type errors during static analysis."@en ;
+    cov:clauseNumber "5.2.3" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor. It does not inhere in xquery31:XQueryProcessor. The formal-semantics rules are not axioms of this class."@en .
+
+
+xquery10:OptionalAxis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:oneOf ( xquery10:ancestorAxis xquery10:ancestorOrSelfAxis xquery10:followingAxis xquery10:followingSiblingAxis xquery10:precedingAxis xquery10:precedingSiblingAxis ) ] ;
+    rdfs:label "optional axis"@en ;
+    skos:definition "One of the six axes the Second Edition leaves optional: ancestor, ancestor-or-self, following, following-sibling, preceding, and preceding-sibling."@en ;
+    cov:clauseNumber "5.2.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The closed set names those six axes. This class is not a conformance constraint."@en .
+
+
+xquery10:ancestorAxis a xquery10:OptionalAxis ;
+    rdfs:label "ancestor"@en .
+xquery10:ancestorOrSelfAxis a xquery10:OptionalAxis ;
+    rdfs:label "ancestor-or-self"@en .
+xquery10:followingAxis a xquery10:OptionalAxis ;
+    rdfs:label "following"@en .
+xquery10:followingSiblingAxis a xquery10:OptionalAxis ;
+    rdfs:label "following-sibling"@en .
+xquery10:precedingAxis a xquery10:OptionalAxis ;
+    rdfs:label "preceding"@en .
+xquery10:precedingSiblingAxis a xquery10:OptionalAxis ;
+    rdfs:label "preceding-sibling"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( xquery10:ancestorAxis xquery10:ancestorOrSelfAxis xquery10:followingAxis xquery10:followingSiblingAxis xquery10:precedingAxis xquery10:precedingSiblingAxis ) .
+
+
+xquery10:FullAxisFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:allValuesFrom xquery10:XQuery10Processor ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xquery10:supportsOptionalAxis ;
+        owl:qualifiedCardinality "6"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:OptionalAxis ] ;
+    rdfs:label "full axis feature"@en ;
+    skos:definition "An optional intrinsic mode of one XQuery 1.0 processor that supports every optional axis: ancestor, ancestor-or-self, following, following-sibling, preceding, and preceding-sibling."@en ;
+    cov:clauseNumber "5.2.4" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor and supports the six optional axes. xquery31:MinimalConformance does not name those axes. No 3.1 class is this feature, so there is no alignsWith triple and no subclass."@en .
+
+
+xquery10:supportsOptionalAxis a owl:ObjectProperty ;
+    rdfs:domain xquery10:FullAxisFeature ;
+    rdfs:range xquery10:OptionalAxis ;
+    rdfs:label "supports optional axis"@en ;
+    skos:definition "Relates a full-axis feature to one of the six optional axes that feature supports."@en ;
+    cov:clauseNumber "5.2.4" .
+
+
+xquery10:ModuleFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:allValuesFrom xquery10:XQuery10Processor ] ;
+    rdfs:label "module feature"@en ;
+    skos:definition "An optional intrinsic mode of one XQuery 1.0 processor that accepts a module declaration and a module import."@en ;
+    cov:clauseNumber "5.2.5" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor. It does not inhere in xquery31:XQueryProcessor. Alignment, not a subclass."@en .
+
+
+xquery10:SerializationFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xquery10:XQuery10Processor ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:allValuesFrom xquery10:XQuery10Processor ] ;
+    rdfs:label "serialization feature"@en ;
+    skos:definition "An optional intrinsic mode of one XQuery 1.0 processor that can serialize the result of a query. Serialization parameters stay with the serialization owner and are not declared here."@en ;
+    cov:clauseNumber "5.2.6" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery 1.0 processor. It does not inhere in xquery31:XQueryProcessor. Alignment, not a subclass."@en .
+
+
+# Each false owner axiom is an rdfs:comment on the alignment triple.
+xquery10:XQuery10Language markup:alignsWith xquery31:XQuery31Language .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:XQuery10Language ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQuery31Language ;
+    rdfs:comment "This owner axiom is false: xquery31:XQuery31Language, skos:definition, is the formal language defined by the XQuery 3.1 recommendation and it embeds XPath 3.1. Section 1 of the Second Edition extends XPath 2.0." .
+
+xquery10:XQuery10Recommendation markup:alignsWith xquery31:XQuery31Recommendation .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:XQuery10Recommendation ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQuery31Recommendation ;
+    rdfs:comment "This owner axiom is false: xquery31:XQuery31Recommendation, skos:definition, is dated 21 March 2017. This edition is 14 December 2010." .
+
+xquery10:XQuery10StaticContext markup:alignsWith xquery31:XQueryStaticContext .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:XQuery10StaticContext ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQueryStaticContext ;
+    rdfs:comment "This owner axiom is false: xquery31:XQueryStaticContext, skos:definition, has every component of an XPath 3.1 static context. Section 2.1.1 does not." .
+
+xquery10:XQuery10DynamicContext markup:alignsWith xquery31:XQueryDynamicContext .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:XQuery10DynamicContext ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQueryDynamicContext ;
+    rdfs:comment "This owner axiom is false: xquery31:XQueryDynamicContext, skos:definition, refers to one XQuery static context, and it subclasses xpath31:DynamicContext. xpath31:DynamicContext, skos:definition, includes every static-context component. xquery31:XQueryStaticContext, skos:definition, has every component of an XPath 3.1 static context. A 1.0 dynamic context does not." .
+
+xquery10:FlworExpression markup:alignsWith xquery31:FlworExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:FlworExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:FlworExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:FlworExpression, skos:definition, builds the tuple stream from for, let, and window clauses, then filters, counts, groups, and orders it. Section 3.8 has no window clause, no count clause, and no group by clause." .
+
+xquery10:FunctionDeclaration markup:alignsWith xquery31:FunctionDeclaration .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:FunctionDeclaration ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:FunctionDeclaration ;
+    rdfs:comment "This owner axiom is false: xquery31:declaresFunction has range xdm:FunctionItem, and the definition says the function item is the XDM class. Section 4.15 does not define a function item." .
+
+xquery10:NodeConstructor markup:alignsWith xquery31:NodeConstructor .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:NodeConstructor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:NodeConstructor ;
+    rdfs:comment "This owner axiom is false: xquery31:NodeConstructor subclasses xpath31:PrimaryExpression, and xpath31:PrimaryExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:DirectElementConstructor markup:alignsWith xquery31:DirectElementConstructor .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:DirectElementConstructor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:DirectElementConstructor ;
+    rdfs:comment "This owner axiom is false: xquery31:DirectElementConstructor subclasses xquery31:NodeConstructor, which subclasses xpath31:PrimaryExpression, which subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:OrderedExpression markup:alignsWith xquery31:OrderedExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:OrderedExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:OrderedExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:OrderedExpression subclasses xpath31:PrimaryExpression, and xpath31:PrimaryExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:UnorderedExpression markup:alignsWith xquery31:UnorderedExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:UnorderedExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:UnorderedExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:UnorderedExpression subclasses xpath31:PrimaryExpression, and xpath31:PrimaryExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:TypeswitchExpression markup:alignsWith xquery31:TypeswitchExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:TypeswitchExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:TypeswitchExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:TypeswitchExpression subclasses xpath31:SequenceTypeExpression, and xpath31:SequenceTypeExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not. This alignment does not state the section 2.5.4 derives-from judgment." .
+
+xquery10:ValidateExpression markup:alignsWith xquery31:ValidateExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:ValidateExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ValidateExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:ValidateExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:ExtensionExpression markup:alignsWith xquery31:ExtensionExpression .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:ExtensionExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ExtensionExpression ;
+    rdfs:comment "This owner axiom is false: xquery31:ExtensionExpression subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:QueryBody markup:alignsWith xquery31:QueryBody .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:QueryBody ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:QueryBody ;
+    rdfs:comment "This owner axiom is false: xquery31:QueryBody subclasses xpath31:Expression. xpath31:Expression, rdfs:comment, says the value may contain function items, maps, and arrays. A 2010 value does not." .
+
+xquery10:XQuery10Processor markup:alignsWith xquery31:XQueryProcessor .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:XQuery10Processor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:XQueryProcessor ;
+    rdfs:comment "This owner axiom is false: xquery31:XQueryProcessor, skos:definition, evaluates the XPath 3.1 expressions the query embeds. Section 1 embeds XPath 2.0." .
+
+xquery10:SchemaImportFeature markup:alignsWith xquery31:SchemaAwareFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:SchemaImportFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:SchemaAwareFeature ;
+    rdfs:comment "This owner axiom is false: xquery31:SchemaAwareFeature, skos:definition, accepts schema imports and validate expressions as one mode. Section 5.2.1 permits a schema import and does not permit a validate expression." .
+
+xquery10:SchemaValidationFeature markup:alignsWith xquery31:SchemaAwareFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:SchemaValidationFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:SchemaAwareFeature ;
+    rdfs:comment "This owner axiom is false: xquery31:SchemaAwareFeature, skos:definition, accepts schema imports and validate expressions as one mode. Section 5.2.2 permits a validate expression and does not permit a schema import." .
+
+xquery10:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:StaticTypingFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xpath31:StaticTypingFeature ;
+    rdfs:comment "This owner axiom is false: xpath31:StaticTypingFeature has a qualified cardinality of one on gufo:inheresIn with onClass xpath31:XPathProcessor. xpath31:XPathProcessor, skos:definition, analyzes and evaluates XPath 3.1 expressions. A Second Edition static typing feature does not inhere in that processor." .
+
+xquery10:ModuleFeature markup:alignsWith xquery31:ModuleFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:ModuleFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:ModuleFeature ;
+    rdfs:comment "This owner axiom is false: xquery31:ModuleFeature has a qualified cardinality of one on gufo:inheresIn with onClass xquery31:XQueryProcessor. xquery31:XQueryProcessor, skos:definition, evaluates the XPath 3.1 expressions the query embeds. That processor axiom is false of a 1.0 module feature." .
+
+xquery10:SerializationFeature markup:alignsWith xquery31:SerializationFeature .
+[] a owl:Axiom ;
+    owl:annotatedSource xquery10:SerializationFeature ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget xquery31:SerializationFeature ;
+    rdfs:comment "This owner axiom is false: xquery31:SerializationFeature has a qualified cardinality of one on gufo:inheresIn with onClass xquery31:XQueryProcessor. xquery31:XQueryProcessor, skos:definition, evaluates the XPath 3.1 expressions the query embeds. That processor axiom is false of a 1.0 serialization feature." .
+
+xquery10:XQuery10Language owl:disjointWith xquery31:XQuery31Language .
+xquery10:XQuery10Recommendation owl:disjointWith xquery31:XQuery31Recommendation .
+xquery10:XQuery10StaticContext owl:disjointWith xquery31:XQueryStaticContext .
+xquery10:XQuery10DynamicContext owl:disjointWith xquery31:XQueryDynamicContext .
+xquery10:FlworExpression owl:disjointWith xquery31:FlworExpression .
+xquery10:FunctionDeclaration owl:disjointWith xquery31:FunctionDeclaration .
+xquery10:NodeConstructor owl:disjointWith xquery31:NodeConstructor .
+xquery10:DirectElementConstructor owl:disjointWith xquery31:DirectElementConstructor .
+xquery10:OrderedExpression owl:disjointWith xquery31:OrderedExpression .
+xquery10:UnorderedExpression owl:disjointWith xquery31:UnorderedExpression .
+xquery10:TypeswitchExpression owl:disjointWith xquery31:TypeswitchExpression , xquery10:SequenceTypeMatching .
+xquery10:SequenceTypeMatching owl:disjointWith xquery31:TypeswitchExpression .
+xquery10:ValidateExpression owl:disjointWith xquery31:ValidateExpression .
+xquery10:ExtensionExpression owl:disjointWith xquery31:ExtensionExpression .
+xquery10:QueryBody owl:disjointWith xquery31:QueryBody .
+xquery10:XQuery10Processor owl:disjointWith xquery31:XQueryProcessor .
+xquery10:SchemaImportFeature owl:disjointWith xquery31:SchemaAwareFeature , xquery10:SchemaValidationFeature .
+xquery10:SchemaValidationFeature owl:disjointWith xquery31:SchemaAwareFeature .
+xquery10:StaticTypingFeature owl:disjointWith xpath31:StaticTypingFeature .
+xquery10:ModuleFeature owl:disjointWith xquery31:ModuleFeature .
+xquery10:SerializationFeature owl:disjointWith xquery31:SerializationFeature .

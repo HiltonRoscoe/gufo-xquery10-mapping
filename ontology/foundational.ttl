@@ -1,0 +1,49 @@
+@prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/xquery10# , prefix xquery10.
+# Mapping of XQuery 1.0 Second Edition onto gufo-xquery31 at
+# c99fe3e18f7c6c388a0f9e24cd2f240938327009. Not a second XQuery language.
+#
+# Edition test, before any domain axiom.
+# Cited edition: XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010.
+# Modeled edition, the edition string in that pin's spine comment:
+# XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+# The strings are not the same document, edition, and date.
+# Not an import of https://hiltonroscoe.com/ns/gufo/xquery# .
+# Not a subclass of an XQuery 3.1 class.
+# Where no owner axiom is false, the alignment module uses the 3.1 IRI.
+# Where a named axiom is false, the new class is in this namespace.
+# markup:alignsWith stays declared in markup.
+# This spine does not import https://hiltonroscoe.com/ns/gufo/citation# .
+# This spine does not import https://hiltonroscoe.com/ns/gufo/coverage# .
+# This spine does not import https://hiltonroscoe.com/ns/gufo/xquery# .
+# The signature module is declarations only, so a disjoint axiom is OWL 2 DL.
+# No domain class is declared in this file.
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xquery10#dl-signature> ;
+    dc:title "gUFO XQuery 1.0 mapping spine"@en ;
+    rdfs:comment """
+        Spine of the mapping from XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010,
+        onto XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+        The modeled-edition string is the edition string in the gufo-xquery31 spine comment at
+        c99fe3e18f7c6c388a0f9e24cd2f240938327009.
+        gUFO and markup are imported. The signature module is imported for OWL 2 DL declarations.
+        No domain class is declared in this file.
+        xquery10:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+xquery10:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

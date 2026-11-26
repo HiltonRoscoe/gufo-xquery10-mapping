@@ -1,0 +1,33 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+
+# OWL 2 DL signatures for the classes named by owl:disjointWith.
+# A declaration only. No superclass, no definition, no individual, no property.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xquery# .
+# It does not import https://hiltonroscoe.com/ns/gufo/xpath31# .
+# It does not restate an XQuery 3.1 axiom or an XPath 3.1 axiom.
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#dl-signature> a owl:Ontology ;
+    rdfs:comment "Declarations that make the disjoint axioms OWL 2 DL. Not a model of XQuery 3.1 and not an import of it."@en .
+
+xquery31:XQuery31Language a owl:Class .
+xquery31:XQuery31Recommendation a owl:Class .
+xquery31:XQueryStaticContext a owl:Class .
+xquery31:FlworExpression a owl:Class .
+xquery31:FunctionDeclaration a owl:Class .
+xquery31:XQueryProcessor a owl:Class .
+xquery31:SchemaAwareFeature a owl:Class .
+xquery31:XQueryDynamicContext a owl:Class .
+xquery31:NodeConstructor a owl:Class .
+xquery31:DirectElementConstructor a owl:Class .
+xquery31:OrderedExpression a owl:Class .
+xquery31:UnorderedExpression a owl:Class .
+xquery31:TypeswitchExpression a owl:Class .
+xquery31:ValidateExpression a owl:Class .
+xquery31:ExtensionExpression a owl:Class .
+xquery31:QueryBody a owl:Class .
+xquery31:ModuleFeature a owl:Class .
+xquery31:SerializationFeature a owl:Class .
+xpath31:StaticTypingFeature a owl:Class .
