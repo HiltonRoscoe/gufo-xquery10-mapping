@@ -22,7 +22,7 @@ xquery10:Coverage-2_1_1 a cov:ClauseCoverage ;
 
 xquery10:Coverage-2_1_2 a cov:ClauseCoverage ;
     cov:clauseNumber "2.1.2" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:XQueryDynamicContext ;
+    cov:addressedBy xquery10:XQuery10DynamicContext ;
     rdfs:label "2.1.2 coverage"@en .
 
 xquery10:Coverage-2_2_3_1 a cov:ClauseCoverage ;
@@ -35,9 +35,16 @@ xquery10:Coverage-2_2_3_2 a cov:ClauseCoverage ;
     cov:addressedBy xquery31:QueryRun ;
     rdfs:label "2.2.3.2 coverage"@en .
 
+xquery10:Coverage-2_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.4" ; cov:status "recorded" ;
+    cov:addressedBy xquery10:SequenceTypeMatching ;
+    cov:nonAxiomatizationRationale "derives-from is an inductive judgment: it holds when the actual schema type is the expected type or is derived from it by restriction or extension, including through an intermediate type, and union membership alone does not make it hold. OWL 2 DL cannot state that induction. XQuery 3.1 Appendix J.2 states the opposite for element(*, U): the test is true when the element annotation is a member of union U, and the Second Edition judgment makes that test false. The typeswitch expression does not state this judgment." ;
+    rdfs:label "2.5.4 coverage"@en .
+
 xquery10:Coverage-3_7 a cov:ClauseCoverage ;
     cov:clauseNumber "3.7" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:NodeConstructor ;
+    cov:addressedBy xquery10:NodeConstructor ;
+    cov:addressedBy xquery10:DirectElementConstructor ;
     rdfs:label "3.7 coverage"@en .
 
 xquery10:Coverage-3_8 a cov:ClauseCoverage ;
@@ -64,13 +71,13 @@ xquery10:Coverage-3_8_3 a cov:ClauseCoverage ;
 
 xquery10:Coverage-3_9 a cov:ClauseCoverage ;
     cov:clauseNumber "3.9" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:OrderedExpression ;
-    cov:addressedBy xquery31:UnorderedExpression ;
+    cov:addressedBy xquery10:OrderedExpression ;
+    cov:addressedBy xquery10:UnorderedExpression ;
     rdfs:label "3.9 coverage"@en .
 
 xquery10:Coverage-3_12_2 a cov:ClauseCoverage ;
     cov:clauseNumber "3.12.2" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:TypeswitchExpression ;
+    cov:addressedBy xquery10:TypeswitchExpression ;
     rdfs:label "3.12.2 coverage"@en .
 
 xquery10:Coverage-3_12_7 a cov:ClauseCoverage ;
@@ -80,12 +87,12 @@ xquery10:Coverage-3_12_7 a cov:ClauseCoverage ;
 
 xquery10:Coverage-3_13 a cov:ClauseCoverage ;
     cov:clauseNumber "3.13" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:ValidateExpression ;
+    cov:addressedBy xquery10:ValidateExpression ;
     rdfs:label "3.13 coverage"@en .
 
 xquery10:Coverage-3_14 a cov:ClauseCoverage ;
     cov:clauseNumber "3.14" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:ExtensionExpression ;
+    cov:addressedBy xquery10:ExtensionExpression ;
     rdfs:label "3.14 coverage"@en .
 
 xquery10:Coverage-4 a cov:ClauseCoverage ;
@@ -93,7 +100,7 @@ xquery10:Coverage-4 a cov:ClauseCoverage ;
     cov:addressedBy xquery31:Query ;
     cov:addressedBy xquery31:LibraryModule ;
     cov:addressedBy xquery31:Prolog ;
-    cov:addressedBy xquery31:QueryBody ;
+    cov:addressedBy xquery10:QueryBody ;
     rdfs:label "4 coverage"@en .
 
 xquery10:Coverage-4_1 a cov:ClauseCoverage ;
@@ -201,12 +208,23 @@ xquery10:Coverage-5_2_2 a cov:ClauseCoverage ;
     cov:addressedBy xquery10:SchemaValidationFeature ;
     rdfs:label "5.2.2 coverage"@en .
 
+xquery10:Coverage-5_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.3" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:StaticTypingFeature ;
+    rdfs:label "5.2.3 coverage"@en .
+
+xquery10:Coverage-5_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.4" ; cov:status "encoded" ;
+    cov:addressedBy xquery10:FullAxisFeature ;
+    cov:addressedBy xquery10:OptionalAxis ;
+    rdfs:label "5.2.4 coverage"@en .
+
 xquery10:Coverage-5_2_5 a cov:ClauseCoverage ;
     cov:clauseNumber "5.2.5" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:ModuleFeature ;
+    cov:addressedBy xquery10:ModuleFeature ;
     rdfs:label "5.2.5 coverage"@en .
 
 xquery10:Coverage-5_2_6 a cov:ClauseCoverage ;
     cov:clauseNumber "5.2.6" ; cov:status "encoded" ;
-    cov:addressedBy xquery31:SerializationFeature ;
+    cov:addressedBy xquery10:SerializationFeature ;
     rdfs:label "5.2.6 coverage"@en .

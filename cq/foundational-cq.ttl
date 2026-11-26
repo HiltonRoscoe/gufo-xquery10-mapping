@@ -1,5 +1,6 @@
 @prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
 @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
@@ -170,4 +171,228 @@
         <https://hiltonroscoe.com/ns/gufo/xquery10#probe-language> a owl:Ontology .
         xquery10:XQuery10Language rdfs:subClassOf xquery31:XQuery31Language .
         xquery10:probeLanguage a xquery10:XQuery10Language .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-dynamic-align> a cq:Question ;
+    cq:id "dynamic-context-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:XQuery10DynamicContext markup:alignsWith xquery31:XQueryDynamicContext .
+              xquery10:sampleDynamic xquery10:refersToStaticContext xquery10:sampleContext }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-expr-align> a cq:Question ;
+    cq:id "expressions-align" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xquery10:NodeConstructor markup:alignsWith xquery31:NodeConstructor .
+              xquery10:DirectElementConstructor markup:alignsWith xquery31:DirectElementConstructor .
+              xquery10:OrderedExpression markup:alignsWith xquery31:OrderedExpression .
+              xquery10:UnorderedExpression markup:alignsWith xquery31:UnorderedExpression .
+              xquery10:TypeswitchExpression markup:alignsWith xquery31:TypeswitchExpression .
+              xquery10:ValidateExpression markup:alignsWith xquery31:ValidateExpression .
+              xquery10:ExtensionExpression markup:alignsWith xquery31:ExtensionExpression .
+              xquery10:QueryBody markup:alignsWith xquery31:QueryBody }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-feature-align> a cq:Question ;
+    cq:id "processor-features-align" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xquery10:ModuleFeature markup:alignsWith xquery31:ModuleFeature .
+              xquery10:SerializationFeature markup:alignsWith xquery31:SerializationFeature .
+              xquery10:StaticTypingFeature markup:alignsWith xpath31:StaticTypingFeature .
+              xquery10:sampleModule gufo:inheresIn xquery10:sampleProcessor .
+              xquery10:sampleSerialization gufo:inheresIn xquery10:sampleProcessor .
+              xquery10:sampleTyping gufo:inheresIn xquery10:sampleProcessor }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-axes> a cq:Question ;
+    cq:id "full-axis-names-six" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xquery10:ancestorAxis a xquery10:OptionalAxis .
+              xquery10:ancestorOrSelfAxis a xquery10:OptionalAxis .
+              xquery10:followingAxis a xquery10:OptionalAxis .
+              xquery10:followingSiblingAxis a xquery10:OptionalAxis .
+              xquery10:precedingAxis a xquery10:OptionalAxis .
+              xquery10:precedingSiblingAxis a xquery10:OptionalAxis .
+              xquery10:sampleFullAxis a xquery10:FullAxisFeature ;
+                  gufo:inheresIn xquery10:sampleProcessor ;
+                  xquery10:supportsOptionalAxis xquery10:ancestorAxis ,
+                      xquery10:ancestorOrSelfAxis ,
+                      xquery10:followingAxis ,
+                      xquery10:followingSiblingAxis ,
+                      xquery10:precedingAxis ,
+                      xquery10:precedingSiblingAxis }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-match> a cq:Question ;
+    cq:id "sequence-matching-stated" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#>
+        ASK { xquery10:sampleMatching a xquery10:SequenceTypeMatching }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-dynamic-not> a cq:Question ;
+    cq:id "dynamic-context-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:XQuery10DynamicContext ;
+    cq:right xquery31:XQueryDynamicContext .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-node-not> a cq:Question ;
+    cq:id "node-constructor-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:NodeConstructor ;
+    cq:right xquery31:NodeConstructor .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-direct-not> a cq:Question ;
+    cq:id "direct-constructor-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:DirectElementConstructor ;
+    cq:right xquery31:DirectElementConstructor .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-ordered-not> a cq:Question ;
+    cq:id "ordered-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:OrderedExpression ;
+    cq:right xquery31:OrderedExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-unordered-not> a cq:Question ;
+    cq:id "unordered-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:UnorderedExpression ;
+    cq:right xquery31:UnorderedExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-typeswitch-not> a cq:Question ;
+    cq:id "typeswitch-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:TypeswitchExpression ;
+    cq:right xquery31:TypeswitchExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-validate-expr-not> a cq:Question ;
+    cq:id "validate-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:ValidateExpression ;
+    cq:right xquery31:ValidateExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-extension-not> a cq:Question ;
+    cq:id "extension-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:ExtensionExpression ;
+    cq:right xquery31:ExtensionExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-body-not> a cq:Question ;
+    cq:id "query-body-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:QueryBody ;
+    cq:right xquery31:QueryBody .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-module-not> a cq:Question ;
+    cq:id "module-feature-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:ModuleFeature ;
+    cq:right xquery31:ModuleFeature .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-serial-not> a cq:Question ;
+    cq:id "serialization-feature-not-xquery31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:SerializationFeature ;
+    cq:right xquery31:SerializationFeature .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-typing-not> a cq:Question ;
+    cq:id "static-typing-not-xpath31" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:StaticTypingFeature ;
+    cq:right xpath31:StaticTypingFeature .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-match-not> a cq:Question ;
+    cq:id "matching-not-typeswitch" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xquery10:SequenceTypeMatching ;
+    cq:right xquery10:TypeswitchExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-typing-processor> a cq:Question ;
+    cq:id "static-typing-not-xquery31-processor" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+        @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xquery10#probe-static-typing> a owl:Ontology .
+        gufo:inheresIn a owl:ObjectProperty .
+        xquery10:probeTyping a xquery10:StaticTypingFeature ;
+            gufo:inheresIn xquery10:probeTypingProcessor .
+        xquery10:probeTypingProcessor a xquery31:XQueryProcessor .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-module-processor> a cq:Question ;
+    cq:id "module-feature-not-xquery31-processor" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+        @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xquery10#probe-module> a owl:Ontology .
+        gufo:inheresIn a owl:ObjectProperty .
+        xquery10:probeModule a xquery10:ModuleFeature ;
+            gufo:inheresIn xquery10:probeModuleProcessor .
+        xquery10:probeModuleProcessor a xquery31:XQueryProcessor .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery10#cq-serial-processor> a cq:Question ;
+    cq:id "serialization-feature-not-xquery31-processor" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xquery10: <https://hiltonroscoe.com/ns/gufo/xquery10#> .
+        @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xquery10#probe-serialization> a owl:Ontology .
+        gufo:inheresIn a owl:ObjectProperty .
+        xquery10:probeSerialization a xquery10:SerializationFeature ;
+            gufo:inheresIn xquery10:probeSerializationProcessor .
+        xquery10:probeSerializationProcessor a xquery31:XQueryProcessor .
         """ .

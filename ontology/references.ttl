@@ -35,6 +35,13 @@
 # expressions the query embeds. Section 1 embeds XPath 2.0.
 # xquery31:SchemaAwareFeature, skos:definition: one mode that accepts schema
 # imports and validate expressions. Sections 5.2.1 and 5.2.2 are separate features.
+# xquery31:XQueryDynamicContext refers to an XQuery static context and subclasses
+# xpath31:DynamicContext, which includes every static-context component.
+# Expression classes subclass xpath31:Expression, whose value may contain a
+# function item, a map, or an array.
+# xquery31:ModuleFeature and xquery31:SerializationFeature inhere in
+# xquery31:XQueryProcessor.
+# xpath31:StaticTypingFeature inheres in an XPath 3.1 processor.
 
 <https://hiltonroscoe.com/ns/gufo/xquery10#references> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
@@ -46,6 +53,6 @@ xquery10:secondEditionRecord a markup:ReferencedPublication ;
     rdfs:label "XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010"@en ;
     cit:citedEdition "XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xquery#> ;
-    rdfs:comment "The cited edition is the Second Edition of 14 December 2010. The modeled edition is XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. These named axioms are false of the Second Edition. xquery31:XQuery31Language, skos:definition: the formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1. xquery31:XQuery31Recommendation, skos:definition: dated 21 March 2017. xquery31:XQueryStaticContext, skos:definition: it has every component of an XPath 3.1 static context. xquery31:FlworExpression, skos:definition: tuples from for, let, and window clauses, then filters, counts, groups, and orders. xquery31:declaresFunction has range xdm:FunctionItem. xquery31:XQueryProcessor, skos:definition: it evaluates the XPath 3.1 expressions the query embeds. xquery31:SchemaAwareFeature, skos:definition: one mode that accepts schema imports and validate expressions. Not an import. Not a subclass. markup:alignsWith names the same axioms."@en .
+    rdfs:comment "The cited edition is the Second Edition of 14 December 2010. The modeled edition is XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. These named axioms are false of the Second Edition. xquery31:XQuery31Language, skos:definition: the formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1. xquery31:XQuery31Recommendation, skos:definition: dated 21 March 2017. xquery31:XQueryStaticContext, skos:definition: it has every component of an XPath 3.1 static context. xquery31:FlworExpression, skos:definition: tuples from for, let, and window clauses, then filters, counts, groups, and orders. xquery31:declaresFunction has range xdm:FunctionItem. xquery31:XQueryProcessor, skos:definition: it evaluates the XPath 3.1 expressions the query embeds. xquery31:SchemaAwareFeature, skos:definition: one mode that accepts schema imports and validate expressions. xquery31:XQueryDynamicContext refers to an XQuery static context and subclasses xpath31:DynamicContext, which includes every static-context component. Expression classes subclass xpath31:Expression, whose value may contain a function item, a map, or an array. xquery31:ModuleFeature and xquery31:SerializationFeature inhere in xquery31:XQueryProcessor. xpath31:StaticTypingFeature inheres in an XPath 3.1 processor. Not an import. Not a subclass. markup:alignsWith names the same axioms."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xquery#> cit:modeledEdition "XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017" .

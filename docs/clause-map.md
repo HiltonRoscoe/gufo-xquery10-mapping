@@ -20,7 +20,7 @@ The citation record is `ontology/references.ttl`. It imports `https://hiltonrosc
 
 ## Where a 1.0 axiom is false of the 3.1 class
 
-No owner axiom of these 3.1 classes is true of the 1.0 construct. The new class is not a subclass. The alignment module states `markup:alignsWith` and `owl:disjointWith`.
+A named owner axiom of each of these classes is false of the 1.0 construct. The new class is not a subclass. The alignment module states `markup:alignsWith` and `owl:disjointWith`. The false axiom is an `rdfs:comment` on that triple.
 
 | 1.0 clause | New class | 3.1 class | Named axiom |
 |---|---|---|---|
@@ -32,6 +32,18 @@ No owner axiom of these 3.1 classes is true of the 1.0 construct. The new class 
 | 5 | `xquery10:XQuery10Processor` | `xquery31:XQueryProcessor` | `skos:definition`: it analyzes and evaluates the XPath 3.1 expressions the query embeds. Section 1 embeds XPath 2.0. |
 | 5.2.1 | `xquery10:SchemaImportFeature` | `xquery31:SchemaAwareFeature` | `skos:definition`: one mode that accepts schema imports and validate expressions. Section 5.2.1 permits a schema import and does not permit a validate expression. |
 | 5.2.2 | `xquery10:SchemaValidationFeature` | `xquery31:SchemaAwareFeature` | The same definition. Section 5.2.2 permits a validate expression and does not permit a schema import. |
+| 2.1.2 | `xquery10:XQuery10DynamicContext` | `xquery31:XQueryDynamicContext` | `skos:definition`: it refers to one XQuery static context, and the class subclasses `xpath31:DynamicContext`. That dynamic context includes every static-context component. `xquery31:XQueryStaticContext` has every XPath 3.1 static-context component. A 1.0 dynamic context does not. |
+| 3.7 | `xquery10:NodeConstructor` | `xquery31:NodeConstructor` | The class subclasses `xpath31:PrimaryExpression`, and that class subclasses `xpath31:Expression`. The expression comment says the value may contain function items, maps, and arrays. A 2010 value does not. |
+| 3.7 | `xquery10:DirectElementConstructor` | `xquery31:DirectElementConstructor` | The class subclasses `xquery31:NodeConstructor`, and that chain reaches `xpath31:Expression`. The same value axiom. A direct element constructor is a node constructor. |
+| 3.9 | `xquery10:OrderedExpression` | `xquery31:OrderedExpression` | The class subclasses `xpath31:PrimaryExpression`, which subclasses `xpath31:Expression`. The same value axiom. |
+| 3.9 | `xquery10:UnorderedExpression` | `xquery31:UnorderedExpression` | The class subclasses `xpath31:PrimaryExpression`, which subclasses `xpath31:Expression`. The same value axiom. |
+| 3.12.2 | `xquery10:TypeswitchExpression` | `xquery31:TypeswitchExpression` | The class subclasses `xpath31:SequenceTypeExpression`, which subclasses `xpath31:Expression`. The same value axiom. This class does not state the section 2.5.4 derives-from judgment. |
+| 3.13 | `xquery10:ValidateExpression` | `xquery31:ValidateExpression` | The class subclasses `xpath31:Expression`. The same value axiom. |
+| 3.14 | `xquery10:ExtensionExpression` | `xquery31:ExtensionExpression` | The class subclasses `xpath31:Expression`. The same value axiom. |
+| 4 | `xquery10:QueryBody` | `xquery31:QueryBody` | The class subclasses `xpath31:Expression`. The same value axiom. |
+| 5.2.3 | `xquery10:StaticTypingFeature` | `xpath31:StaticTypingFeature` | Qualified cardinality one of `gufo:inheresIn` on `xpath31:XPathProcessor`. That processor analyzes and evaluates XPath 3.1 expressions. A Second Edition feature does not inhere in that processor. The local feature inheres in one XQuery 1.0 processor, so it does not inhere in `xquery31:XQueryProcessor`. The Second Edition requires the static semantics of the Formal Semantics. The 3.1 ontology cites those rules and does not state them. |
+| 5.2.5 | `xquery10:ModuleFeature` | `xquery31:ModuleFeature` | Qualified cardinality one of `gufo:inheresIn` on `xquery31:XQueryProcessor`. That processor evaluates XPath 3.1 expressions. That processor axiom is false of a 1.0 feature. |
+| 5.2.6 | `xquery10:SerializationFeature` | `xquery31:SerializationFeature` | The same processor axiom. Serialization parameters stay with the serialization owner. |
 
 ## Same class: no owner axiom is false, so use the 3.1 IRI
 
@@ -39,15 +51,10 @@ These 1.0 constructs are the 3.1 class. This ontology does not declare them agai
 
 | 1.0 clause | 3.1 IRI | Owner axiom that still holds |
 |---|---|---|
-| 2.1.2 | `xquery31:XQueryDynamicContext` | A dynamic context carries the documents, collections, date, and timezone available while a query runs. |
-| 3.7 | `xquery31:NodeConstructor` | A constructor builds one node and is not that node. |
 | 3.8.1 | `xquery31:ForClause`, `xquery31:LetClause` | A for clause binds an item in turn. A let clause binds one sequence. |
 | 3.8.2 | `xquery31:WhereClause` | A where clause keeps the tuples for which a condition holds. |
 | 3.8.3 | `xquery31:OrderByClause`, `xquery31:ReturnClause` | An order by clause orders tuples. A return clause evaluates an expression for each tuple. |
-| 3.12.2 | `xquery31:TypeswitchExpression` | A typeswitch selects a branch by matching sequence types. |
-| 3.13 | `xquery31:ValidateExpression` | A validate expression validates one element or document node and yields a node. |
-| 3.14 | `xquery31:ExtensionExpression` | An extension expression offers a pragma and a fallback. |
-| 4 | `xquery31:Query`, `xquery31:LibraryModule`, `xquery31:Prolog`, `xquery31:QueryBody` | A main module is a prolog and one query body. A library module has a target namespace and no query body. A query body is one expression whose value is one sequence. |
+| 4 | `xquery31:Query`, `xquery31:LibraryModule`, `xquery31:Prolog` | A main module is a prolog and one query body. A library module has a target namespace and no query body. The query body is a separate class. |
 | 4.1 | `xquery31:VersionDeclaration` | A version declaration names the XQuery version of a module and may name an encoding. |
 | 4.2 | `xquery31:ModuleDeclaration` | A module declaration names the target namespace of a library module. |
 | 4.3 through 4.9 and 4.13 | `xquery31:BoundarySpaceDeclaration`, `xquery31:DefaultCollationDeclaration`, `xquery31:BaseUriDeclaration`, `xquery31:ConstructionDeclaration`, `xquery31:OrderingModeDeclaration`, `xquery31:EmptyOrderDeclaration`, `xquery31:CopyNamespacesDeclaration`, `xquery31:DefaultNamespaceDeclaration`, and the five mode classes | Each setter sets one static-context component that the Second Edition already has. The mode is not the expression. |
@@ -56,25 +63,18 @@ These 1.0 constructs are the 3.1 class. This ontology does not declare them agai
 | 4.12 | `xquery31:NamespaceDeclaration` | A namespace declaration binds a prefix for the module. |
 | 4.14 | `xquery31:VariableDeclaration` | A variable declaration binds a name to an expression or an external value. |
 | 4.16 | `xquery31:OptionDeclaration` | An option declaration passes a named option to the processor. |
-| 5.1 | `xquery31:MinimalConformance` | Minimal conformance is the constraint that a processor implements the language except the features marked optional. |
-| 5.2.5 | `xquery31:ModuleFeature` | The feature accepts a module declaration and a module import. |
-| 5.2.6 | `xquery31:SerializationFeature` | The feature can serialize a query result. Serialization parameters stay with the serialization owner. |
+| 5.1 | `xquery31:MinimalConformance` | Minimal conformance is the constraint that a processor implements the language except the features marked optional. It does not name the six optional axes. |
 | 2.2.3.1 | `xquery31:QueryAnalysis` | Analysis reads one query, including its prolog. The text is not the event. |
 | 2.2.3.2 | `xquery31:QueryRun` | A run executes one query and obtains one sequence. The text is not the event. |
-
-`xquery31:OrderedExpression` and `xquery31:UnorderedExpression` are the ordered and unordered expressions of section 3.9. No owner axiom is false of them.
 
 ## A 3.1 construct with no 1.0 delta
 
 `xquery31:GroupByClause` is only an XQuery 3.1 construct. Its clause is 3.12.7 of the recommendation of 21 March 2017. Section 3.8 of the Second Edition has no group by clause. The leaf `3.12.7` is `recorded`. The rationale names that fact. The same fact holds, and no class is declared here, for the window clause, the count clause, the string constructor, the switch expression, the try/catch expression, the computed namespace constructor, the decimal-format declaration, annotations, the context-item declaration, the typed-data feature, and the higher-order function feature.
 
-## Stopped
+## Leaves with no 3.1 class of the same idea
 
-These clauses are not encoded and not recorded. A rationale would close a real delta without a named owner axiom.
-
-- **2.5.4 SequenceType matching.** `derives-from(AT, ET)` in the Second Edition is true when AT is ET or is derived from ET by restriction or extension. It is not true merely because AT is a member of a union ET. XQuery 3.1 Appendix J.2 says `E instance of element(*, U)` is true when E is annotated with a member of union U, and false in XQuery 1.0. The pin declares no class whose definition states that judgment.
-- **5.2.3 Static Typing Feature.** The Second Edition requires the static semantics of the Formal Semantics. The pin declares no class for that feature. The 3.1 ontology cites the formal semantics and does not axiomatize its rules.
-- **5.2.4 Full Axis Feature.** The Second Edition names six optional axes: ancestor, ancestor-or-self, following, following-sibling, preceding, and preceding-sibling. `xquery31:MinimalConformance` does not name those axes. There is no owner axiom to align.
+- **2.5.4 SequenceType matching.** `xquery10:SequenceTypeMatching` states the Second Edition judgment. derives-from is true when the actual schema type is the expected type or is derived from it by restriction or extension. It is not true merely because the actual type is a member of a union expected type. The judgment is inductive. OWL 2 DL cannot state that induction, so the leaf is recorded. The rationale names that limit and the XQuery 3.1 Appendix J.2 difference: `element(*, U)` is true in 3.1 when the annotation is a member of union U, and false under this judgment. The typeswitch expression class does not close this leaf. No 3.1 class is this judgment, so there is no `markup:alignsWith` triple.
+- **5.2.4 Full Axis Feature.** `xquery10:FullAxisFeature` is an optional mode of one XQuery 1.0 processor. `xquery10:OptionalAxis` is the closed set of six axes: ancestor, ancestor-or-self, following, following-sibling, preceding, and preceding-sibling. The feature supports all six. `xquery31:MinimalConformance` does not name those axes. No 3.1 class is this feature, so there is no `markup:alignsWith` triple and no subclass.
 
 ## Modules
 

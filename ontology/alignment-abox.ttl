@@ -9,7 +9,12 @@
     owl:imports <http://purl.org/nemo/gufo#> ,
                 <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO XQuery 1.0 mapping examples"@en ;
-    rdfs:comment "Examples of the delta classes. The Second Edition defines the 1.0 language. A schema-import feature and a schema-validation feature are separate modes of one processor."@en .
+    rdfs:comment "Examples of the delta classes. The Second Edition defines the 1.0 language. Optional features inhere in one XQuery 1.0 processor. A dynamic context refers to one 1.0 static context. A full-axis feature supports the six optional axes."@en .
+
+# Declared here so this document parses the predicates as object properties.
+# The alignment module states the domain, the range, and the cardinality.
+xquery10:refersToStaticContext a owl:ObjectProperty .
+xquery10:supportsOptionalAxis a owl:ObjectProperty .
 
 xquery10:secondEdition a xquery10:XQuery10Recommendation ;
     rdfs:label "XQuery 1.0 Second Edition"@en ;
@@ -36,4 +41,57 @@ xquery10:sampleSchemaImport a xquery10:SchemaImportFeature ;
 
 xquery10:sampleSchemaValidation a xquery10:SchemaValidationFeature ;
     rdfs:label "schema validation on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor .
+
+xquery10:sampleDynamic a xquery10:XQuery10DynamicContext ;
+    rdfs:label "a 1.0 dynamic context"@en ;
+    xquery10:refersToStaticContext xquery10:sampleContext .
+
+xquery10:sampleNode a xquery10:NodeConstructor ;
+    rdfs:label "a 1.0 node constructor"@en .
+
+xquery10:sampleDirect a xquery10:DirectElementConstructor ;
+    rdfs:label "a 1.0 direct element constructor"@en .
+
+xquery10:sampleOrdered a xquery10:OrderedExpression ;
+    rdfs:label "a 1.0 ordered expression"@en .
+
+xquery10:sampleUnordered a xquery10:UnorderedExpression ;
+    rdfs:label "a 1.0 unordered expression"@en .
+
+xquery10:sampleTypeswitch a xquery10:TypeswitchExpression ;
+    rdfs:label "a 1.0 typeswitch"@en .
+
+xquery10:sampleValidate a xquery10:ValidateExpression ;
+    rdfs:label "a 1.0 validate expression"@en .
+
+xquery10:sampleExtension a xquery10:ExtensionExpression ;
+    rdfs:label "a 1.0 extension expression"@en .
+
+xquery10:sampleBody a xquery10:QueryBody ;
+    rdfs:label "a 1.0 query body"@en .
+
+xquery10:sampleMatching a xquery10:SequenceTypeMatching ;
+    rdfs:label "a 1.0 sequence-type match"@en .
+
+xquery10:sampleTyping a xquery10:StaticTypingFeature ;
+    rdfs:label "static typing on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor .
+
+xquery10:sampleFullAxis a xquery10:FullAxisFeature ;
+    rdfs:label "full axis on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor ;
+    xquery10:supportsOptionalAxis xquery10:ancestorAxis ,
+        xquery10:ancestorOrSelfAxis ,
+        xquery10:followingAxis ,
+        xquery10:followingSiblingAxis ,
+        xquery10:precedingAxis ,
+        xquery10:precedingSiblingAxis .
+
+xquery10:sampleModule a xquery10:ModuleFeature ;
+    rdfs:label "module feature on a 1.0 processor"@en ;
+    gufo:inheresIn xquery10:sampleProcessor .
+
+xquery10:sampleSerialization a xquery10:SerializationFeature ;
+    rdfs:label "serialization on a 1.0 processor"@en ;
     gufo:inheresIn xquery10:sampleProcessor .

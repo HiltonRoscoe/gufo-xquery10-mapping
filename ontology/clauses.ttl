@@ -6,7 +6,7 @@
 
 <https://hiltonroscoe.com/ns/gufo/xquery10#clauses> a owl:Ontology ;
     dc:title "gUFO XQuery 1.0 mapping clause manifest"@en ;
-    rdfs:comment "Decision leaves for the mapping. Numbers and headings only. Not part of the reasoned ontology. Clause 3.12.7 is the XQuery 3.1 group-by clause, which has no 1.0 counterpart. Clauses 2.5.4, 5.2.3, and 5.2.4 are stopped in the clause map and are not leaves."@en .
+    rdfs:comment "Decision leaves for the mapping. Numbers and headings only. Not part of the reasoned ontology. Clause 3.12.7 is the XQuery 3.1 group-by clause, which has no 1.0 counterpart. Clauses 2.5.4, 5.2.3, and 5.2.4 are leaves."@en .
 
 xquery10:Clause-1 a cov:Clause ;
     cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
@@ -32,6 +32,11 @@ xquery10:Clause-2_2_3_2 a cov:Clause ;
     cov:clauseNumber "2.2.3.2" ; cov:clauseTitle "Dynamic Evaluation Phase"@en ;
     cov:isNormative true ; cov:isLeaf true ;
     rdfs:label "2.2.3.2 Dynamic Evaluation Phase"@en .
+
+xquery10:Clause-2_5_4 a cov:Clause ;
+    cov:clauseNumber "2.5.4" ; cov:clauseTitle "SequenceType Matching"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "2.5.4 SequenceType Matching"@en .
 
 xquery10:Clause-3_7 a cov:Clause ;
     cov:clauseNumber "3.7" ; cov:clauseTitle "Constructors"@en ;
@@ -187,6 +192,16 @@ xquery10:Clause-5_2_2 a cov:Clause ;
     cov:clauseNumber "5.2.2" ; cov:clauseTitle "Schema Validation Feature"@en ;
     cov:isNormative true ; cov:isLeaf true ;
     rdfs:label "5.2.2 Schema Validation Feature"@en .
+
+xquery10:Clause-5_2_3 a cov:Clause ;
+    cov:clauseNumber "5.2.3" ; cov:clauseTitle "Static Typing Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.3 Static Typing Feature"@en .
+
+xquery10:Clause-5_2_4 a cov:Clause ;
+    cov:clauseNumber "5.2.4" ; cov:clauseTitle "Full Axis Feature"@en ;
+    cov:isNormative true ; cov:isLeaf true ;
+    rdfs:label "5.2.4 Full Axis Feature"@en .
 
 xquery10:Clause-5_2_5 a cov:Clause ;
     cov:clauseNumber "5.2.5" ; cov:clauseTitle "Module Feature"@en ;
