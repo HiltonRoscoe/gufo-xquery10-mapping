@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xquery10-mapping",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "dl-signature": "dl-signature.ttl"
+  }
+}
